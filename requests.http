@@ -1,0 +1,49 @@
+@base = http://localhost:8080/api/justificativas
+
+### Criar (201) - dataFim = 2026-11-12, status EM_ANALISE
+POST {{base}}
+Content-Type: application/json
+
+{ "matriculaAluno": "2024001", "motivo": "SAUDE", "dataInicio": "2026-11-10", "diasAfastamento": 3 }
+
+### Listar (200)
+GET {{base}}
+
+### Buscar por id (200)
+GET {{base}}/1
+
+### Buscar inexistente (404)
+GET {{base}}/9999
+
+### Atualizar (200)
+PUT {{base}}/1
+Content-Type: application/json
+
+{ "matriculaAluno": "2024001", "motivo": "TRABALHO", "dataInicio": "2026-11-10", "diasAfastamento": 5 }
+
+### Falha: dias = 0 (400)
+POST {{base}}
+Content-Type: application/json
+
+{ "matriculaAluno": "2024002", "motivo": "LUTO", "dataInicio": "2026-11-10", "diasAfastamento": 0 }
+
+### Falha: motivo inválido (400)
+POST {{base}}
+Content-Type: application/json
+
+{ "matriculaAluno": "2024002", "motivo": "FERIAS", "dataInicio": "2026-11-10", "diasAfastamento": 2 }
+
+### Parecer (200)
+PATCH {{base}}/1/parecer
+Content-Type: application/json
+
+{ "status": "ACEITO" }
+
+### Falha: parecer inválido (400)
+PATCH {{base}}/1/parecer
+Content-Type: application/json
+
+{ "status": "TALVEZ" }
+
+### Excluir (204)
+DELETE {{base}}/1
